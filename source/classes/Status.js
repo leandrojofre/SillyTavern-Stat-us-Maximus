@@ -174,18 +174,15 @@ class Status {
      * @returns {Status}
      */
     set(key, value) {
-        if (key === 'entries') return this;
-        if (!Object.keys(statusTemplate).includes(key)) return this;
-
         const targetType = typeof statusTemplate[key];
-        let newType = typeof value;
+        const invalidKey = key === 'entries' || !Object.keys(statusTemplate).includes(key);
+        const invalidRole = !Object.values(extension_prompt_roles).includes(Number(value));
 
-        if (targetType !== newType) {
-            value = parseValue(value, targetType);
-            newType = typeof value;
-        }
+        if (invalidKey) return this;
 
-        if (newType === 'string') value = unEscapeNewlines(value);
+        if (typeof value !== targetType) value = parseValue(value, targetType);
+        if (typeof value === 'string') value = unEscapeNewlines(value);
+        if (key === 'role' && invalidRole) value = extension_prompt_roles.SYSTEM;
 
         if (this[key] === value) return this;
 
