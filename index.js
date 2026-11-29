@@ -352,12 +352,19 @@ function getParticipant(value, {search_key = 'avatar', is_user = false} = {}) {
     if (is_user)
         return getUser(value, {searchKey: search_key});
 
-    const { groupId } = context();
+    const { groupId, characters, characterId } = context();
 
     /** @type {Character} */
     let char;
 
-    if (groupId)
+    if (characterId) {
+        const activeCharacter = characters[characterId];
+        const activeCharacterFound = activeCharacter && activeCharacter[search_key] === value;
+
+        char = activeCharacterFound ? activeCharacter : null;
+    }
+
+    if (!char && groupId)
         char = getGroupMembers().find(m => m[search_key] === value);
 
     if (!char)
