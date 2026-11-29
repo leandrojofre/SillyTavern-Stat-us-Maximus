@@ -47,6 +47,7 @@ export {
     isChatOpen,
     parseValue,
     getCharFromMessage,
+    isTrueBoolean,
     settingsCallbacks,
     extensionSettings,
     metadataName,
@@ -200,6 +201,15 @@ function error(...mess) {
 };
 
 // * MARK:Extension methods
+
+/**
+ * Checks if a string is "true" value.
+ * @param {string} arg String to check
+ * @returns {boolean} True if the string is true, false otherwise.
+ */
+function isTrueBoolean(arg) {
+    return ['on', 'true', '1'].includes(arg?.trim()?.toLowerCase());
+}
 
 /** The function checks for keys from 0 up to a defined safe limit (1,000,000) and returns the first available integer that is not used as a key in the data object.
  * @param {Record<string, any>} data
@@ -597,7 +607,7 @@ function parseValue(value, force) {
 
     if (force === 'string') return String(value);
     if (force === 'number') return Number(value);
-    if (force === 'boolean') return value === 'true' || value === true;
+    if (force === 'boolean') return isTrueBoolean(String(value));
 
     if (typeof value !== 'string') return value;
 
