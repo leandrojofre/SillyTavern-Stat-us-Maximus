@@ -710,7 +710,8 @@ async function renderCharStatus(status) {
 
     if (!character) return;
 
-    const $lastMess = $(`#chat .mes[mesid="${status.last_mes_id}"]`).last();
+    const $lastMessSearch = $(`#chat .mes[mesid="${status.last_mes_id}"]`).last();
+    const $lastMess = $lastMessSearch?.length ? $lastMessSearch : $('#chat .mes.last_mes').last();
 
     if (!$lastMess?.length) return;
 
