@@ -1,0 +1,26 @@
+{
+    "description": "Add custom status trackers to your chats",
+    "tags": ["commands", "macros", "wand-menu", "changes-prompt", "scripting", "prompt"],
+    "icon": "fa-table",
+    "cover": "cover.png",
+	"cover_fit": "contain",
+    "keywords": ["tracker", "prompt"],
+    "about": "Adds a prompt shortcut for all the chats which works as a Prompt Manager individual for each character, only sent if the character is present during the current generation.",
+    "steps": [
+        "Choose **Stat-us-Maximus** in the wand menu.",
+        "Use the shortcuts in the Character Management menu under `Stat-us-Maximus`.",
+        "Use the shortcuts in the Group Management menu under `Stat-us-Maximus`."
+    ],
+    "notes": ["The extension is controlled manually, there is no official LLM integration. You can still create your own custom AI integration using the Slash Commands."],
+    "touches": {
+        "stated_by": "author",
+        "version": "1.0.0",
+        "network": "no",
+        "cost": "no",
+        "data": { "answer": "yes", "note": "Data for prompts is stored into your chat." },
+        "tools": "no",
+        "code": "no",
+        "plugin": "no"
+    },
+    "docs": "https://github.com/leandrojofre/SillyTavern-Stat-us-Maximus#features"
+}
