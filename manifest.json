@@ -8,7 +8,7 @@
 	"listing": "listing.json",
     "author": "Leandro Jofre",
     "minimum_client_version": "1.17.0",
-    "version": "2.4.1",
+    "version": "2.4.2",
     "homePage": "https://github.com/leandrojofre/SillyTavern-Stat-us-Maximus.git",
     "auto_update": true
 }
