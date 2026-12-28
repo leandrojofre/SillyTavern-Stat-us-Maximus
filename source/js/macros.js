@@ -471,7 +471,7 @@ function init() {
 
     macros.register('lastStatus', {
         category: macros.category.MISC,
-        description: 'Returns the text of the last used Status blocks.',
+        description: 'Returns the last prompt sent with Status blocks.',
         returns: 'Status blocks separated by newlines',
         returnType: macros.valueType.STRING,
         handler() {

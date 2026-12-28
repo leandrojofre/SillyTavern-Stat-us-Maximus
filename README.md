@@ -51,6 +51,7 @@ This is not focused for any task in particular. It's all just text, the user is 
 - `/stum-get-alt-entry-field` Get the field value of one of the alt entry values. If no match is found, an empty string is returned.
 - `/stum-delete-alt-entry` Deletes an alt value within a status entry.
 - `/stum-delete-chat-status` It will wipe all status stored in the chat metadata - only applies to open chat.
+- `/stum-change-setting` Allows to change the value of local chat settings.
 
 ### Macros
 These macros only work inside status blocks.
@@ -59,6 +60,10 @@ These macros only work inside status blocks.
 - `{{number}} | {{number::2048}}` In the chat UI, it will be replaced with a number input. You need to use dots `.` for decimals, commas are not supported.
 - `{{boolean}} | {{boolean::DefaultValueTrueOrFalse::Custom True Label::Custom False Label}}` In the chat UI, it will be replaced with a checkbox. The first parameter is the state of the checkbox, and must either be `true` or `false`. By default, the checkbox labels and value sent to prompt will simply be "true" or "false", but you can set custom texts to be displayed/sent instead with the custom label parameters.
 - `{{range::min::max::step::value}}` In the chat UI, it will be replaced with a range input, the same used in the samplers panel. `min` is the minimum value of the range, `max` is the maximum, `step` is the amount of numbers the input will increase/decrease when the buttons of the input are used, and `value` is the value the input will have. All parameters are `numbers`, and decimals only accept dots.
+
+These macros can be used globally.
+- `{{detachedStatusNames}}` Returns the names for the detached Statuses in the chat.
+- `{{lastStatus}}` Returns the last prompt sent with Status blocks.
 
 ## Installation
 Install the extension using this link inside SillyTavern's extensions installer:

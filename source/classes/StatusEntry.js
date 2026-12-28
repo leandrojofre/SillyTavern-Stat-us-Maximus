@@ -116,16 +116,14 @@ class StatusEntry {
      */
     set(key, value, uid) {
         const targetType = typeof entryTemplate[key];
-        const newType = typeof value;
+        const updateAltValue = (key === 'value' || key === 'title') && typeof value === 'string';
+        const invalidKey = !Object.keys(entryTemplate).includes(key);
 
         if (key === 'values') return this;
+        if (updateAltValue) return this.setValue(key, value, uid);
+        if (invalidKey) return this;
 
-        if ((key === 'value' || key === 'title') && newType === 'string')
-            return this.setValue(key, value, uid);
-
-        if (!Object.keys(entryTemplate).includes(key)) return this;
-
-        if (targetType !== newType) value = parseValue(value, targetType);
+        if (targetType !== typeof value) value = parseValue(value, targetType);
 
         if (this[key] === value) return this;
 

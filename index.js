@@ -47,6 +47,7 @@ export {
     isChatOpen,
     parseValue,
     getCharFromMessage,
+    isTrueBoolean,
     settingsCallbacks,
     extensionSettings,
     metadataName,
@@ -201,6 +202,15 @@ function error(...mess) {
 
 // * MARK:Extension methods
 
+/**
+ * Checks if a string is "true" value.
+ * @param {string} arg String to check
+ * @returns {boolean} True if the string is true, false otherwise.
+ */
+function isTrueBoolean(arg) {
+    return ['on', 'true', '1'].includes(arg?.trim()?.toLowerCase());
+}
+
 /** The function checks for keys from 0 up to a defined safe limit (1,000,000) and returns the first available integer that is not used as a key in the data object.
  * @param {Record<string, any>} data
  * @returns {number} The lowest non-negative integer that is not a key in the provided data object. If the data object is empty, it returns 0.
@@ -352,12 +362,19 @@ function getParticipant(value, {search_key = 'avatar', is_user = false} = {}) {
     if (is_user)
         return getUser(value, {searchKey: search_key});
 
-    const { groupId } = context();
+    const { groupId, characters, characterId } = context();
 
     /** @type {Character} */
     let char;
 
-    if (groupId)
+    if (characterId) {
+        const activeCharacter = characters[characterId];
+        const activeCharacterFound = activeCharacter && activeCharacter[search_key] === value;
+
+        char = activeCharacterFound ? activeCharacter : null;
+    }
+
+    if (!char && groupId)
         char = getGroupMembers().find(m => m[search_key] === value);
 
     if (!char)
@@ -590,7 +607,7 @@ function parseValue(value, force) {
 
     if (force === 'string') return String(value);
     if (force === 'number') return Number(value);
-    if (force === 'boolean') return value === 'true' || value === true;
+    if (force === 'boolean') return isTrueBoolean(String(value));
 
     if (typeof value !== 'string') return value;
 
@@ -693,7 +710,8 @@ async function renderCharStatus(status) {
 
     if (!character) return;
 
-    const $lastMess = $(`#chat .mes[mesid="${status.last_mes_id}"]`).last();
+    const $lastMessSearch = $(`#chat .mes[mesid="${status.last_mes_id}"]`).last();
+    const $lastMess = $lastMessSearch?.length ? $lastMessSearch : $('#chat .mes.last_mes').last();
 
     if (!$lastMess?.length) return;
 

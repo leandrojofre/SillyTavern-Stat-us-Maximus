@@ -10,6 +10,7 @@ import {
     saveMetadataSafe,
     metadataName,
     htmlSuffix,
+    isTrueBoolean,
     unEscapeAll
 } from '../../index.js';
 
@@ -35,15 +36,6 @@ const {
 } = SillyTavern.libs;
 
 // * MARK:Utility Methods
-
-/**
- * Checks if a string is "true" value.
- * @param {string} arg String to check
- * @returns {boolean} True if the string is true, false otherwise.
- */
-function isTrueBoolean(arg) {
-    return ['on', 'true', '1'].includes(arg?.trim()?.toLowerCase());
-}
 
 /**
  * Takes an object with a key and value and generates a comment
@@ -177,6 +169,7 @@ const ENUMS_PROVIDER = {
 
     acceptedStatusFields: [
         new SlashCommandEnumValue('name', 'Name used for UI display and {{name}} macro'),
+        new SlashCommandEnumValue('role', 'The role with which the prompt is sent during text generation'),
         new SlashCommandEnumValue('separator', 'Separator for the Status entries'),
         new SlashCommandEnumValue('def_entry_separator', 'Default separator set for entry title/value on creation'),
         new SlashCommandEnumValue('prefix', 'Prefix for the Status block'),
@@ -526,8 +519,7 @@ async function commandSetEntryField(args, value = '') {
         if (!status) throw new Error(`The character "${char}" could not be found in the metadata`);
         if (isNaN(cleanUID) || cleanUID < 0) throw new Error(`Invalid UID "${uid}"`);
 
-        /** @type {StatusEntry} */
-        const entry = status.entries[cleanUID];
+        const entry = status.getEntry(cleanUID);
 
         if (!entry) return '';
 
@@ -1011,7 +1003,7 @@ function registerSlashCommands() {
             ],
             helpString: `
             <div>
-                Set the value of one of the core fields of you Character's status. If you use ST's macros as the field value, and you don't want the macro to be parsed, you'll need to escape them like this: <code>{\\{char}}</code>.
+                Set the value of one of the core fields of you Character's status. If your selected field is <code>role</code>, the allowed values are SYSTEM: <code>0</code>, USER: <code>1</code>, ASSISTANT: <code>2</code>.
             </div>
             <div>
                 <strong>Example</strong>

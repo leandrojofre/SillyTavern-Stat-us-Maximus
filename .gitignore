@@ -1,5 +1,6 @@
 .vscode
 *.mdp
+*.sai2
 /docs/
 /docs/*
 
