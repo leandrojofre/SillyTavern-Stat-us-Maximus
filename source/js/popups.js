@@ -339,8 +339,12 @@ async function getStatusPopupBlock(avatar, is_user = false) {
         .attr('title', status.avatar);
 
     $statusBlock
-        .find('.status-toolbar .menu_button.kill-switch')
+        .find('.status-toolbar .menu_button.enable-status')
         .toggleClass('toggleEnabled', status.enabled);
+
+    $statusBlock
+        .find('.status-toolbar .menu_button.scan-entries')
+        .toggleClass('toggleEnabled', status.scan_entries);
 
     $statusBlock
         .find('.status-toolbar .menu_button')

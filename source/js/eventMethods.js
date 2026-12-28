@@ -314,8 +314,6 @@ async function onAvatarFileUpload(e) {
         .attr('src', `${newThumbnail}?v=${Date.now()}`);
 }
 
-// * MARK:In Chat
-
 /**
  * @param {EventData<HTMLDivElement>} e
  */
@@ -328,6 +326,8 @@ function onToggleStatus(e) {
     status.set(field, !status[field]);
     $input.toggleClass('toggleEnabled', status[field]);
 }
+
+// * MARK:In Chat
 
 /**
  * @param {EventData<HTMLDivElement>} e
